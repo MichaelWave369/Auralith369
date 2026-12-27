@@ -1,0 +1,70 @@
+{
+  "profile": "phitrust.registry-source.v1",
+  "scope": "source-declaration-only",
+  "source": {
+    "id": "agentora",
+    "kind": "native-tool",
+    "repository": "MichaelWave369/Agentora",
+    "revision": "90cc2dc02af881ac9af9936cbca0ef1a3846e3bf",
+    "path": "server/app/services/tools/registry.py",
+    "gitBlobSha1": "f5ec14171328a13afc360df4ce8d9804106de61a",
+    "sha256": "034857af337c24fd90d5d08e7505870f33bb03a40610cddf68cab715e539ec81"
+  },
+  "declarations": [
+    {
+      "name": "notes_append",
+      "schema": {
+        "run_id": "int",
+        "text": "string"
+      },
+      "permission": "artifact:write",
+      "line": 22
+    },
+    {
+      "name": "local_files_write",
+      "schema": {
+        "run_id": "int",
+        "path": "string",
+        "content": "string"
+      },
+      "permission": "artifact:write",
+      "line": 23
+    },
+    {
+      "name": "local_files_read",
+      "schema": {
+        "run_id": "int",
+        "path": "string"
+      },
+      "permission": "artifact:read",
+      "line": 24
+    },
+    {
+      "name": "capsule_search",
+      "schema": {
+        "query": "string",
+        "run_id": "int"
+      },
+      "permission": "memory:read",
+      "line": 25
+    },
+    {
+      "name": "http_fetch",
+      "schema": {
+        "url": "string"
+      },
+      "permission": "network:http",
+      "line": 26
+    },
+    {
+      "name": "python_exec",
+      "schema": {
+        "python_code": "string"
+      },
+      "permission": "sandbox:exec",
+      "line": 27
+    }
+  ],
+  "runtimeVerified": false,
+  "authorization": "NONE"
+}

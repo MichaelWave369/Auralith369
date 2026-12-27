@@ -1,0 +1,669 @@
+{
+  "profile": "phitrust.registry-source.v1",
+  "scope": "source-declaration-only",
+  "source": {
+    "id": "phios",
+    "kind": "mcp-server",
+    "repository": "MichaelWave369/PhiOS",
+    "revision": "883a97a1797ab05ccfda866a2872a9a548a5eca6",
+    "path": "phios/mcp/server.py",
+    "gitBlobSha1": "cc73d3d3132c637e48510117ffc9c5d419d69af4",
+    "sha256": "fedaa7c737babe85dc9e88e38a41650a96200701ffb09e5f99975c1a052275c4"
+  },
+  "declarations": [
+    {
+      "name": "phi_status",
+      "line": 798,
+      "parameters": [],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_recommend_cognitive_arch",
+      "line": 802,
+      "parameters": [],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_recommend_cognitive_atoms",
+      "line": 806,
+      "parameters": [],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_ask",
+      "line": 810,
+      "parameters": [
+        {
+          "name": "prompt",
+          "annotation": "str",
+          "hasDefault": false
+        }
+      ],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_pulse_once",
+      "line": 814,
+      "parameters": [
+        {
+          "name": "checkpoint",
+          "annotation": "str | None",
+          "hasDefault": true
+        },
+        {
+          "name": "passphrase",
+          "annotation": "str | None",
+          "hasDefault": true
+        }
+      ],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_observatory_summary",
+      "line": 826,
+      "parameters": [],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_recent_activity",
+      "line": 830,
+      "parameters": [],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_library_summary",
+      "line": 834,
+      "parameters": [],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_storyboard_summary",
+      "line": 839,
+      "parameters": [],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_atlas_summary",
+      "line": 843,
+      "parameters": [],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_discovery",
+      "line": 847,
+      "parameters": [],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_discovery_dashboard_summary",
+      "line": 851,
+      "parameters": [
+        {
+          "name": "dashboard",
+          "annotation": "str",
+          "hasDefault": true
+        },
+        {
+          "name": "family_dashboard",
+          "annotation": "str | None",
+          "hasDefault": true
+        },
+        {
+          "name": "include_dashboard_counts",
+          "annotation": "bool",
+          "hasDefault": true
+        },
+        {
+          "name": "include_family_counts",
+          "annotation": "bool",
+          "hasDefault": true
+        },
+        {
+          "name": "include_family_dashboard_counts",
+          "annotation": "bool",
+          "hasDefault": true
+        }
+      ],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_navigation_console_summary",
+      "line": 869,
+      "parameters": [
+        {
+          "name": "console",
+          "annotation": "str",
+          "hasDefault": true
+        },
+        {
+          "name": "include_console_counts",
+          "annotation": "bool",
+          "hasDefault": true
+        },
+        {
+          "name": "include_family_dashboard_counts",
+          "annotation": "bool",
+          "hasDefault": true
+        }
+      ],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_browse_observatory",
+      "line": 883,
+      "parameters": [
+        {
+          "name": "preset",
+          "annotation": "str",
+          "hasDefault": true
+        },
+        {
+          "name": "artifact_family",
+          "annotation": "str | None",
+          "hasDefault": true
+        },
+        {
+          "name": "limit",
+          "annotation": "int",
+          "hasDefault": true
+        },
+        {
+          "name": "include_counts",
+          "annotation": "bool",
+          "hasDefault": true
+        },
+        {
+          "name": "include_rollups",
+          "annotation": "bool",
+          "hasDefault": true
+        },
+        {
+          "name": "family_group",
+          "annotation": "str | None",
+          "hasDefault": true
+        },
+        {
+          "name": "catalog",
+          "annotation": "str | None",
+          "hasDefault": true
+        },
+        {
+          "name": "include_catalog_counts",
+          "annotation": "bool",
+          "hasDefault": true
+        },
+        {
+          "name": "learning_map",
+          "annotation": "str | None",
+          "hasDefault": true
+        },
+        {
+          "name": "cross_catalog",
+          "annotation": "bool",
+          "hasDefault": true
+        },
+        {
+          "name": "include_map_counts",
+          "annotation": "bool",
+          "hasDefault": true
+        }
+      ],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_session_summary",
+      "line": 912,
+      "parameters": [],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_archive_summary",
+      "line": 916,
+      "parameters": [
+        {
+          "name": "preset",
+          "annotation": "str",
+          "hasDefault": true
+        },
+        {
+          "name": "limit",
+          "annotation": "int",
+          "hasDefault": true
+        },
+        {
+          "name": "include_rollups",
+          "annotation": "bool",
+          "hasDefault": true
+        }
+      ],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_collection_summary",
+      "line": 929,
+      "parameters": [],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_program_summary",
+      "line": 933,
+      "parameters": [],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_curation_summary",
+      "line": 937,
+      "parameters": [],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_capstone_summary",
+      "line": 941,
+      "parameters": [],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_catalog_summary",
+      "line": 945,
+      "parameters": [
+        {
+          "name": "include_map_counts",
+          "annotation": "bool",
+          "hasDefault": true
+        }
+      ],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_learning_map_summary",
+      "line": 949,
+      "parameters": [
+        {
+          "name": "include_map_counts",
+          "annotation": "bool",
+          "hasDefault": true
+        }
+      ],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_dispatch_agents",
+      "line": 953,
+      "parameters": [
+        {
+          "name": "task",
+          "annotation": "str",
+          "hasDefault": false
+        },
+        {
+          "name": "field_guided",
+          "annotation": "bool",
+          "hasDefault": true
+        },
+        {
+          "name": "dry_run",
+          "annotation": "bool",
+          "hasDefault": true
+        },
+        {
+          "name": "coherence_gate",
+          "annotation": "float | None",
+          "hasDefault": true
+        },
+        {
+          "name": "arch",
+          "annotation": "str | None",
+          "hasDefault": true
+        },
+        {
+          "name": "review_panel",
+          "annotation": "bool",
+          "hasDefault": true
+        },
+        {
+          "name": "stream",
+          "annotation": "bool",
+          "hasDefault": true
+        }
+      ],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_list_agents",
+      "line": 975,
+      "parameters": [],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_agent_status",
+      "line": 979,
+      "parameters": [
+        {
+          "name": "run_id",
+          "annotation": "str",
+          "hasDefault": false
+        }
+      ],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_kill_agent",
+      "line": 983,
+      "parameters": [
+        {
+          "name": "run_id",
+          "annotation": "str",
+          "hasDefault": false
+        }
+      ],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_store_deliberation",
+      "line": 987,
+      "parameters": [
+        {
+          "name": "topic",
+          "annotation": "str",
+          "hasDefault": false
+        },
+        {
+          "name": "positions",
+          "annotation": "list[dict[str, object]]",
+          "hasDefault": false
+        },
+        {
+          "name": "outcome",
+          "annotation": "str",
+          "hasDefault": false
+        },
+        {
+          "name": "winning_figure",
+          "annotation": "str",
+          "hasDefault": false
+        },
+        {
+          "name": "coherence_trace",
+          "annotation": "list[float]",
+          "hasDefault": false
+        },
+        {
+          "name": "tags",
+          "annotation": "list[str] | None",
+          "hasDefault": true
+        },
+        {
+          "name": "run_id",
+          "annotation": "str | None",
+          "hasDefault": true
+        },
+        {
+          "name": "recommendation",
+          "annotation": "dict[str, object] | None",
+          "hasDefault": true
+        }
+      ],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_debate_coherence_gate",
+      "line": 1010,
+      "parameters": [
+        {
+          "name": "session_id",
+          "annotation": "str",
+          "hasDefault": false
+        },
+        {
+          "name": "round",
+          "annotation": "int",
+          "hasDefault": false
+        },
+        {
+          "name": "positions",
+          "annotation": "list[dict[str, object]]",
+          "hasDefault": false
+        },
+        {
+          "name": "threshold",
+          "annotation": "float | None",
+          "hasDefault": true
+        },
+        {
+          "name": "persist",
+          "annotation": "bool",
+          "hasDefault": true
+        }
+      ],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_review_coherence_gate",
+      "line": 1028,
+      "parameters": [
+        {
+          "name": "round",
+          "annotation": "int",
+          "hasDefault": false
+        },
+        {
+          "name": "reviewer_grades",
+          "annotation": "list[dict[str, object]]",
+          "hasDefault": false
+        },
+        {
+          "name": "reviewer_critiques",
+          "annotation": "list[str]",
+          "hasDefault": false
+        },
+        {
+          "name": "pr_number",
+          "annotation": "int | None",
+          "hasDefault": true
+        },
+        {
+          "name": "panel_id",
+          "annotation": "str",
+          "hasDefault": true
+        },
+        {
+          "name": "mediator_summary",
+          "annotation": "str | None",
+          "hasDefault": true
+        },
+        {
+          "name": "persist",
+          "annotation": "bool",
+          "hasDefault": true
+        }
+      ],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_record_figure_outcome",
+      "line": 1050,
+      "parameters": [
+        {
+          "name": "figure",
+          "annotation": "str",
+          "hasDefault": false
+        },
+        {
+          "name": "skills",
+          "annotation": "list[str]",
+          "hasDefault": false
+        },
+        {
+          "name": "run_id",
+          "annotation": "str",
+          "hasDefault": false
+        },
+        {
+          "name": "pr_grade",
+          "annotation": "str",
+          "hasDefault": false
+        },
+        {
+          "name": "merge_time_minutes",
+          "annotation": "float",
+          "hasDefault": false
+        },
+        {
+          "name": "redispatch_count",
+          "annotation": "int",
+          "hasDefault": false
+        },
+        {
+          "name": "issue_closed",
+          "annotation": "bool",
+          "hasDefault": false
+        },
+        {
+          "name": "coherence_at_completion",
+          "annotation": "float",
+          "hasDefault": false
+        },
+        {
+          "name": "sector_at_dispatch",
+          "annotation": "str",
+          "hasDefault": false
+        },
+        {
+          "name": "timestamp",
+          "annotation": "str | None",
+          "hasDefault": true
+        }
+      ],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_figure_fitness_report",
+      "line": 1077,
+      "parameters": [
+        {
+          "name": "figure",
+          "annotation": "str | None",
+          "hasDefault": true
+        },
+        {
+          "name": "sector",
+          "annotation": "str | None",
+          "hasDefault": true
+        },
+        {
+          "name": "top",
+          "annotation": "int",
+          "hasDefault": true
+        }
+      ],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_recommend_figure_for_task",
+      "line": 1085,
+      "parameters": [
+        {
+          "name": "task_key",
+          "annotation": "str",
+          "hasDefault": false
+        },
+        {
+          "name": "sector",
+          "annotation": "str | None",
+          "hasDefault": true
+        },
+        {
+          "name": "required_skill",
+          "annotation": "str | None",
+          "hasDefault": true
+        },
+        {
+          "name": "min_coherence",
+          "annotation": "float | None",
+          "hasDefault": true
+        }
+      ],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    },
+    {
+      "name": "phi_optimize_dispatch_graph",
+      "line": 1100,
+      "parameters": [
+        {
+          "name": "graph",
+          "annotation": "dict[str, object]",
+          "hasDefault": false
+        }
+      ],
+      "returnAnnotation": "dict[str, object]",
+      "docstringPresent": false,
+      "explicitDecoratorAnnotations": false
+    }
+  ],
+  "runtimeVerified": false,
+  "authorization": "NONE"
+}

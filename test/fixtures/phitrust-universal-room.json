@@ -1,0 +1,12 @@
+{
+  "profile": "phitrust.universal.contract.v1",
+  "source": {"id": "example.home", "kind": "room-service", "revision": "synthetic-v1"},
+  "capabilities": [{
+    "id": "catalog.query",
+    "description": "Synthetic room catalog query; not a live service.",
+    "inputSchema": {"type": "object", "properties": {"query": {"type": "string", "description": "Catalog query"}}, "required": ["query"], "additionalProperties": false},
+    "outputSchema": null,
+    "annotations": {"readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false, "untrustedContentHint": true, "consequentialHint": false},
+    "binding": {"room": "example-studio", "service": "catalog", "operation": "query"}
+  }]
+}

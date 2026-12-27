@@ -1,5 +1,7 @@
 # Auralith369 v0.7.1-alpha — Native WebMCP Site Tools
 
+> **Current contract note (ΦTrust R1):** This release-era document describes historical discovery and read-only categories. See [the current contract review](PHITRUST_WEBMCP_R1.md) for all 17 tools and the corrected bridge-inspection/capture effect classifications.
+
 Auralith369 now exposes a compact browser-native WebMCP layer over the frozen \`window.Auralith\` stable SDK.
 
 The architecture is intentionally thin:

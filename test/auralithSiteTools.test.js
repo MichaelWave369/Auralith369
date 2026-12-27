@@ -146,8 +146,6 @@ test('Auralith site tools expose a compact stable finishing vocabulary', async()
     'auralith_search_commands',
     'auralith_list_layers',
     'auralith_list_styles',
-    'auralith_get_domistika_transfer',
-    'auralith_capture_png',
   ]);
   for(const tool of tools){
     assert.match(tool.name,/^[A-Za-z0-9_.-]+$/);
@@ -282,4 +280,44 @@ test('Auralith site-tool source preserves the stable authority boundaries',()=>{
 
   assert.match(app,/installAuralithSiteToolsGlobal/);
   assert.match(editor,/APP_VERSION="v0\.7\.4-alpha"/);
+});
+
+test('PhiTrust: every registered tool has an explicit, documented input contract and effect classification',()=>{
+  const tools=createAuralithSiteTools(fakeApi());
+  const readOnly=new Set(['auralith_get_capabilities','auralith_search_commands','auralith_list_layers','auralith_list_styles']);
+  const consequential=new Set(['auralith_update_layer','auralith_apply_fx','auralith_apply_lut','auralith_apply_style','auralith_import_domistika_transfer','auralith_capture_png','auralith_export_receipt','auralith_execute_command']);
+  const additive=new Set([...readOnly,'auralith_add_layer']);
+  for(const {name,inputSchema:schema,annotations} of tools){
+    assert.equal(schema.type,'object',name);
+    assert.equal(schema.additionalProperties,false,name);
+    assert.ok(Array.isArray(schema.required),name);
+    assert.equal(new Set(schema.required).size,schema.required.length,name);
+    for(const key of schema.required) assert.ok(Object.hasOwn(schema.properties,key),name+': '+key);
+    for(const [key,field] of Object.entries(schema.properties)){
+      assert.ok(typeof field.type==='string'||(Array.isArray(field.type)&&field.type.length>0),name+': '+key);
+      assert.ok(typeof field.description==='string'&&field.description.trim(),name+': '+key);
+    }
+    for(const key of ['readOnlyHint','destructiveHint','idempotentHint','openWorldHint','untrustedContentHint','consequentialHint']){
+      assert.equal(typeof annotations[key],'boolean',name+': '+key);
+    }
+    assert.equal(annotations.readOnlyHint,readOnly.has(name),name);
+    assert.equal(annotations.destructiveHint,!additive.has(name),name);
+    assert.equal(annotations.idempotentHint,readOnly.has(name),name);
+    assert.equal(annotations.openWorldHint,false,name);
+    assert.equal(annotations.consequentialHint,consequential.has(name),name);
+  }
+  const byName=Object.fromEntries(tools.map(tool=>[tool.name,tool]));
+  assert.deepEqual(byName.auralith_update_layer.inputSchema.properties.layerId.type,['string','number']);
+  assert.equal(byName.auralith_set_adjustments.inputSchema.minProperties,1);
+  assert.equal(byName.auralith_capture_png.annotations.untrustedContentHint,true);
+  assert.match(byName.auralith_capture_png.description,/observation evidence/);
+  assert.match(byName.auralith_import_domistika_transfer.description,/replacing the current project artwork/);
+  assert.match(byName.auralith_get_domistika_transfer.description,/pending transfer reference/);
+});
+
+test('PhiTrust: runtime evidence prevents stale read-only claims',()=>{
+  const editor=fs.readFileSync(new URL('../src/Auralith369.jsx',import.meta.url),'utf8');
+  assert.match(editor,/bridgeGet:\s*async\s*\(\)\s*=>\s*\{[\s\S]*?if\(transfer\)pendingDomistikaTransferRef\.current=transfer/);
+  assert.match(editor,/await createObservationReceipt\("capture"/);
+  assert.match(editor,/localStorage\.setItem\("parallax-creative-evidence-v2"/);
 });

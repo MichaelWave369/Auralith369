@@ -9,6 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "npm run build",
+    "trust:check": "node scripts/phitrust/check-auralith.mjs",
     "test": "node --test",
     "test:e2e": "playwright test"
   },

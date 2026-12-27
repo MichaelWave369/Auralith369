@@ -1,0 +1,147 @@
+{
+  "profile": "phitrust.api-route-source.v1",
+  "scope": "literal-route-declarations-only",
+  "source": {
+    "id": "think-tank-bridge",
+    "kind": "api-contract",
+    "revision": "b0180823ba0c7ffe0842cb0c1999497226ba1d9d",
+    "repository": "MichaelWave369/think-tank",
+    "path": "scripts/provider-bridge.mjs",
+    "gitBlobSha1": "0bcf1af0d631af6d2973f57a65ec8f98a6cb964a",
+    "sha256": "0b0a06eb574ab7116df267435d085479024ce02e53ad7d83271ff88b3cfbcf8f"
+  },
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "line": 3062
+    },
+    {
+      "method": "GET",
+      "path": "/providers/status",
+      "line": 3067
+    },
+    {
+      "method": "GET",
+      "path": "/dossier/seal/status",
+      "line": 3072
+    },
+    {
+      "method": "POST",
+      "path": "/dossier/seal",
+      "line": 3077
+    },
+    {
+      "method": "POST",
+      "path": "/dossier/verify",
+      "line": 3092
+    },
+    {
+      "method": "GET",
+      "path": "/dossier/release/seal/status",
+      "line": 3108
+    },
+    {
+      "method": "POST",
+      "path": "/dossier/release/seal",
+      "line": 3113
+    },
+    {
+      "method": "POST",
+      "path": "/dossier/release/verify",
+      "line": 3128
+    },
+    {
+      "method": "POST",
+      "path": "/dossier/release/timestamp",
+      "line": 3144
+    },
+    {
+      "method": "GET",
+      "path": "/dossier/release/publication/status",
+      "line": 3151
+    },
+    {
+      "method": "POST",
+      "path": "/dossier/release/publication",
+      "line": 3156
+    },
+    {
+      "method": "POST",
+      "path": "/dossier/release/publication/audit",
+      "line": 3166
+    },
+    {
+      "method": "POST",
+      "path": "/dossier/release/publisher/identity",
+      "line": 3173
+    },
+    {
+      "method": "GET",
+      "path": "/dossier/transparency/status",
+      "line": 3183
+    },
+    {
+      "method": "POST",
+      "path": "/dossier/transparency/append",
+      "line": 3188
+    },
+    {
+      "method": "GET",
+      "path": "/dossier/transparency/checkpoint",
+      "line": 3195
+    },
+    {
+      "method": "POST",
+      "path": "/dossier/witness/verify",
+      "line": 3200
+    },
+    {
+      "method": "GET",
+      "path": "/dossier/timestamp/status",
+      "line": 3216
+    },
+    {
+      "method": "POST",
+      "path": "/dossier/timestamp",
+      "line": 3221
+    },
+    {
+      "method": "GET",
+      "path": "/dossier/publication/status",
+      "line": 3228
+    },
+    {
+      "method": "POST",
+      "path": "/dossier/publication",
+      "line": 3233
+    },
+    {
+      "method": "GET",
+      "path": "/research/status",
+      "line": 3240
+    },
+    {
+      "method": "POST",
+      "path": "/research/search",
+      "line": 3253
+    },
+    {
+      "method": "POST",
+      "path": "/evidence/fetch",
+      "line": 3260
+    },
+    {
+      "method": "POST",
+      "path": "/evidence/extract",
+      "line": 3268
+    },
+    {
+      "method": "POST",
+      "path": "/providers/invoke",
+      "line": 3280
+    }
+  ],
+  "runtimeVerified": false,
+  "authorization": "NONE"
+}

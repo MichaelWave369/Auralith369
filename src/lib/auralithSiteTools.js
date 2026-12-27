@@ -155,14 +155,16 @@ function receiptSummary(receipt) {
   };
 }
 
+// Native WebMCP hints are accompanied by MCP compatibility hints for directory/adapter consumers.
+// Hints describe actual behavior; they are not permission checks or authorization.
 function makeTools(api) {
   return [
     {
       name: 'auralith_get_capabilities',
       title: 'Get Auralith capabilities',
       description: 'Read Auralith’s live stable-SDK finishing capabilities and current project summary. This does not modify the project.',
-      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-      annotations: { readOnlyHint: true, untrustedContentHint: true, consequentialHint: false },
+      inputSchema: { type: 'object', properties: {}, required: [], additionalProperties: false },
+      annotations: { readOnlyHint: true, untrustedContentHint: true, consequentialHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       execute: async () => ok({ capabilities: slimCapabilities(api) }),
     },
     {
@@ -172,13 +174,13 @@ function makeTools(api) {
       inputSchema: {
         type: 'object',
         properties: {
-          query: { type: 'string', minLength: 1, maxLength: 120 },
-          limit: { type: 'integer', minimum: 1, maximum: MAX_SEARCH_RESULTS, default: 8 },
+          query: { type: 'string', minLength: 1, maxLength: 120, description: 'Search text for the live command catalog.' },
+          limit: { type: 'integer', minimum: 1, maximum: MAX_SEARCH_RESULTS, default: 8, description: 'Maximum number of matching commands to return.' },
         },
         required: ['query'],
         additionalProperties: false,
       },
-      annotations: { readOnlyHint: true, untrustedContentHint: true, consequentialHint: false },
+      annotations: { readOnlyHint: true, untrustedContentHint: true, consequentialHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       execute: async ({ query, limit = 8 }) => ok({
         results: api.commands.search(cleanString(query, 120), clamp(limit, 1, MAX_SEARCH_RESULTS)),
       }),
@@ -187,8 +189,8 @@ function makeTools(api) {
       name: 'auralith_list_layers',
       title: 'List Auralith layers',
       description: 'Read sanitized Auralith layer metadata including visibility, opacity, blend, masks, Blend-If, and bounded FX metadata. Raw canvas contexts are never returned.',
-      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-      annotations: { readOnlyHint: true, untrustedContentHint: true, consequentialHint: false },
+      inputSchema: { type: 'object', properties: {}, required: [], additionalProperties: false },
+      annotations: { readOnlyHint: true, untrustedContentHint: true, consequentialHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       execute: async () => {
         requireReady(api);
         return ok({ layers: api.layers.list(), project: api.project.info() });
@@ -201,12 +203,12 @@ function makeTools(api) {
       inputSchema: {
         type: 'object',
         properties: {
-          name: { type: 'string', minLength: 1, maxLength: 120 },
+          name: { type: 'string', minLength: 1, maxLength: 120, description: 'Name for the new pixel layer.' },
         },
         required: ['name'],
         additionalProperties: false,
       },
-      annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: false },
+      annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
       execute: async ({ name }) => {
         requireReady(api);
         return ok({ layer: api.layers.add(cleanString(name, 120)) });
@@ -219,16 +221,16 @@ function makeTools(api) {
       inputSchema: {
         type: 'object',
         properties: {
-          layerId: { oneOf: [{ type: 'string' }, { type: 'number' }] },
-          activate: { type: 'boolean' },
-          opacity: { type: 'number', minimum: 0, maximum: 1 },
-          blend: { type: 'string', minLength: 1, maxLength: 60 },
-          mask: { type: 'boolean' },
+          layerId: { type: ['string', 'number'], description: 'Layer identifier returned by auralith_list_layers; accepts a string or numeric ID.' },
+          activate: { type: 'boolean', description: 'Set true to select this layer; false leaves selection unchanged.' },
+          opacity: { type: 'number', minimum: 0, maximum: 1, description: 'Layer opacity from zero (transparent) to one (opaque).' },
+          blend: { type: 'string', minLength: 1, maxLength: 60, description: 'Existing workstation blend-mode identifier.' },
+          mask: { type: 'boolean', description: 'Enable or disable the layer mask; disabling removes the current mask.' },
         },
         required: ['layerId'],
         additionalProperties: false,
       },
-      annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: false },
+      annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: true, destructiveHint: true, idempotentHint: false, openWorldHint: false },
       execute: async (input) => {
         requireReady(api);
         if (input.activate == null && input.opacity == null && input.blend == null && input.mask == null) {
@@ -248,11 +250,11 @@ function makeTools(api) {
       description: 'Apply one authoritative Canvas 2D pixel FX to the active Auralith pixel layer. Search commands or inspect capabilities when the FX ID is unknown.',
       inputSchema: {
         type: 'object',
-        properties: { fxId: { type: 'string', minLength: 1, maxLength: 120 } },
+        properties: { fxId: { type: 'string', minLength: 1, maxLength: 120, description: 'Live pixel FX identifier from the command catalog.' } },
         required: ['fxId'],
         additionalProperties: false,
       },
-      annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: false },
+      annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: true, destructiveHint: true, idempotentHint: false, openWorldHint: false },
       execute: async ({ fxId }) => {
         requireReady(api);
         return ok({ effect: api.fx.apply(cleanString(fxId, 120)) });
@@ -264,11 +266,11 @@ function makeTools(api) {
       description: 'Apply one Auralith cinematic LUT to the current finishing workflow through the stable SDK.',
       inputSchema: {
         type: 'object',
-        properties: { lutId: { type: 'string', minLength: 1, maxLength: 120 } },
+        properties: { lutId: { type: 'string', minLength: 1, maxLength: 120, description: 'Live cinematic LUT identifier from the command catalog.' } },
         required: ['lutId'],
         additionalProperties: false,
       },
-      annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: false },
+      annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: true, destructiveHint: true, idempotentHint: false, openWorldHint: false },
       execute: async ({ lutId }) => {
         requireReady(api);
         return ok({ lut: api.lut.apply(cleanString(lutId, 120)) });
@@ -278,8 +280,8 @@ function makeTools(api) {
       name: 'auralith_list_styles',
       title: 'List Auralith Style Cards',
       description: 'Read available Style Cards and their machine-readable finishing intent before applying one.',
-      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-      annotations: { readOnlyHint: true, untrustedContentHint: false, consequentialHint: false },
+      inputSchema: { type: 'object', properties: {}, required: [], additionalProperties: false },
+      annotations: { readOnlyHint: true, untrustedContentHint: false, consequentialHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
       execute: async () => {
         requireReady(api);
         return ok({ styles: api.style.list() });
@@ -291,11 +293,11 @@ function makeTools(api) {
       description: 'Apply one existing Auralith Style Card through the same bounded style pipeline used by the human workstation.',
       inputSchema: {
         type: 'object',
-        properties: { styleId: { type: 'string', minLength: 1, maxLength: 120 } },
+        properties: { styleId: { type: 'string', minLength: 1, maxLength: 120, description: 'Style Card identifier returned by auralith_list_styles.' } },
         required: ['styleId'],
         additionalProperties: false,
       },
-      annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: false },
+      annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: true, destructiveHint: true, idempotentHint: false, openWorldHint: false },
       execute: async ({ styleId }) => {
         requireReady(api);
         return ok({ style: api.style.apply(cleanString(styleId, 120)) });
@@ -307,11 +309,11 @@ function makeTools(api) {
       description: 'Load one Auralith GPU Lab cartridge as a non-destructive finishing preview. This does not promote GPU preview pixels into Canvas 2D project authority.',
       inputSchema: {
         type: 'object',
-        properties: { cartridgeId: { type: 'string', minLength: 1, maxLength: 180 } },
+        properties: { cartridgeId: { type: 'string', minLength: 1, maxLength: 180, description: 'Live GPU cartridge identifier from the command catalog.' } },
         required: ['cartridgeId'],
         additionalProperties: false,
       },
-      annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: false },
+      annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
       execute: async ({ cartridgeId }) => {
         requireReady(api);
         return ok({ cartridge: api.gpu.apply(cleanString(cartridgeId, 180)), gpu: api.gpu.state() });
@@ -331,9 +333,11 @@ function makeTools(api) {
           bl: { type: 'number', minimum: 0, maximum: 20, description: 'Blur amount.' },
           temp: { type: 'number', minimum: -50, maximum: 50, description: 'Color temperature.' },
         },
+        required: [],
+        minProperties: 1,
         additionalProperties: false,
       },
-      annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: false },
+      annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
       execute: async (input) => {
         requireReady(api);
         if (!Object.keys(input || {}).length) throw new Error('AURALITH_SITE_TOOLS_ADJUSTMENTS_EMPTY');
@@ -343,9 +347,9 @@ function makeTools(api) {
     {
       name: 'auralith_get_domistika_transfer',
       title: 'Inspect Domistika transfer',
-      description: 'Read a summary of the current local Domistika-to-Auralith creative bridge transfer without returning its base64 artwork payload.',
-      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-      annotations: { readOnlyHint: true, untrustedContentHint: true, consequentialHint: false },
+      description: 'Inspect the verified local Domistika transfer and refresh the pending transfer reference, without returning its base64 artwork payload.',
+      inputSchema: { type: 'object', properties: {}, required: [], additionalProperties: false },
+      annotations: { readOnlyHint: false, untrustedContentHint: true, consequentialHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
       execute: async () => {
         requireReady(api);
         const transfer = await api.bridge.domistika.get();
@@ -356,8 +360,8 @@ function makeTools(api) {
       name: 'auralith_receive_domistika_transfer',
       title: 'Receive verified Domistika transfer',
       description: 'Receive the current Domistika creative transfer through Auralith’s existing verified bridge path. The site tool does not bypass SHA-256 verification and does not return the base64 artwork payload.',
-      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-      annotations: { readOnlyHint: false, untrustedContentHint: true, consequentialHint: false },
+      inputSchema: { type: 'object', properties: {}, required: [], additionalProperties: false },
+      annotations: { readOnlyHint: false, untrustedContentHint: true, consequentialHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false },
       execute: async () => {
         requireReady(api);
         const transfer = await api.bridge.domistika.receive();
@@ -367,9 +371,9 @@ function makeTools(api) {
     {
       name: 'auralith_import_domistika_transfer',
       title: 'Import verified Domistika artwork',
-      description: 'Verify and import the current Domistika Creative Bridge transfer into Auralith. Creative Bridge v2 installs protected semantic overlay layers above the base artwork and leaves the base selected for finishing.',
-      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-      annotations: { readOnlyHint: false, untrustedContentHint: true, consequentialHint: false },
+      description: 'Verify and import the current Domistika Creative Bridge transfer into Auralith, replacing the current project artwork. Creative Bridge v2 installs protected semantic overlay layers above the base artwork and leaves the base selected for finishing.',
+      inputSchema: { type: 'object', properties: {}, required: [], additionalProperties: false },
+      annotations: { readOnlyHint: false, untrustedContentHint: true, consequentialHint: true, destructiveHint: true, idempotentHint: false, openWorldHint: false },
       execute: async () => {
         requireReady(api);
         if (!api.bridge?.domistika?.import) throw new Error('AURALITH_SITE_TOOLS_DOMISTIKA_IMPORT_UNAVAILABLE');
@@ -379,15 +383,16 @@ function makeTools(api) {
     {
       name: 'auralith_capture_png',
       title: 'Capture finished Auralith PNG',
-      description: 'Read back the authoritative Canvas 2D finished artwork as a bounded PNG payload for visual inspection. Returns metadata plus base64 PNG data and does not trigger a download.',
+      description: 'Capture the authoritative Canvas 2D artwork as bounded PNG data for inspection. Creates or replaces local observation evidence and returns project pixels to the calling agent; does not trigger a download.',
       inputSchema: {
         type: 'object',
         properties: {
-          maxDimension: { type: 'integer', minimum: 256, maximum: 2048, default: 2048 },
+          maxDimension: { type: 'integer', minimum: 256, maximum: 2048, default: 2048, description: 'Maximum output image dimension in pixels; the original aspect ratio is preserved.' },
         },
+        required: [],
         additionalProperties: false,
       },
-      annotations: { readOnlyHint: true, untrustedContentHint: false, consequentialHint: false },
+      annotations: { readOnlyHint: false, untrustedContentHint: true, consequentialHint: true, destructiveHint: true, idempotentHint: false, openWorldHint: false },
       execute: async ({ maxDimension = 2048 } = {}) => {
         requireReady(api);
         const capture = await api.export.capture({ maxDimension: clamp(maxDimension, 256, 2048) });
@@ -399,8 +404,8 @@ function makeTools(api) {
       name: 'auralith_export_receipt',
       title: 'Export Auralith creative receipt',
       description: 'Create and download the current Auralith creative receipt using the existing receipt generator. Returns a lightweight receipt summary rather than project pixels.',
-      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-      annotations: { readOnlyHint: false, untrustedContentHint: true, consequentialHint: false },
+      inputSchema: { type: 'object', properties: {}, required: [], additionalProperties: false },
+      annotations: { readOnlyHint: false, untrustedContentHint: true, consequentialHint: true, destructiveHint: true, idempotentHint: false, openWorldHint: false },
       execute: async () => {
         requireReady(api);
         const receipt = await api.receipts.export();
@@ -414,13 +419,13 @@ function makeTools(api) {
       inputSchema: {
         type: 'object',
         properties: {
-          commandId: { type: 'string', minLength: 1, maxLength: 200 },
-          args: { type: 'object', additionalProperties: true, default: {} },
+          commandId: { type: 'string', minLength: 1, maxLength: 200, description: 'Exact live semantic command identifier from auralith_search_commands.' },
+          args: { type: 'object', additionalProperties: true, default: {}, description: 'Command-specific options accepted by the selected stable SDK command.' },
         },
         required: ['commandId'],
         additionalProperties: false,
       },
-      annotations: { readOnlyHint: false, untrustedContentHint: false, consequentialHint: false },
+      annotations: { readOnlyHint: false, untrustedContentHint: true, consequentialHint: true, destructiveHint: true, idempotentHint: false, openWorldHint: false },
       execute: async ({ commandId, args = {} }, { signal } = {}) => {
         requireReady(api);
         if (signal?.aborted) throw new DOMException('Tool execution cancelled', 'AbortError');

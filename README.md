@@ -198,6 +198,15 @@ The current branch includes a focused runtime and file-integrity pass:
 
 GPU Lab is an optional non-destructive preview renderer. Canvas 2D remains authoritative for project files, editing tools, layers, masks, undo/redo, recovery, receipts, manifests, and standard exports. See `docs/GPU_LAB_ARCHITECTURE.md`.
 
+## Local visual workbenches
+
+[Open the standalone visual workbench launcher](https://michaelwave369.github.io/Auralith369/tools/index.html).
+
+- [ContrastForge369](https://michaelwave369.github.io/Auralith369/tools/contrastforge/index.html) — exact opaque color-pair ratios, criteria and manual cue review; not accessibility certification.
+- [ContactSheet369](https://michaelwave369.github.io/Auralith369/tools/contactsheet/index.html) — strictly validated owner-selected PNG previews and metadata-only contact-sheet catalog; no editing, publishing or image transfer.
+
+Both original MIT tools are independent static pages under the existing Pages base. They operate in memory with explicit user-controlled local files, and neither reads nor writes Auralith editor state, its SDK, bridge or storage. Open their respective source directories in [public/tools](public/tools/) for documentation and local-file use. No new repository, service or editor permission is required.
+
 ## Local Setup
 ```bash
 npm install
